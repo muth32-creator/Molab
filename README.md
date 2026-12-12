@@ -41,7 +41,8 @@ If Windows says *"Windows protected your PC"*, click **More info**, then **Run a
 - **▶ run button on every cell,** and the **run time** shown under each cell.
 - **Format notebook** button to tidy your code, and a **Variables** button that lists every variable, function and class (like Colab's {x} panel).
 - **.py copies:** each notebook is also saved as a `.py` file next to it, with `# %%` cells that VS Code can run. A `.py` file you wrote yourself is never overwritten. Turn it off in **Molab menu > Settings**.
-- **CPU / RAM meter** in the top-right corner, plus **line numbers** in code cells.
+- **CPU / RAM / GPU meter** in the top-right corner: GPU use, GPU memory (VRAM) and temperature, updated every 2 seconds. Hover over it for the exact numbers.
+- **Line numbers** in code cells.
 
 ## Coming from Colab
 

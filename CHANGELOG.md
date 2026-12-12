@@ -1,5 +1,9 @@
 # Molab - what's new
 
+## 2.2.1
+- GPU meter in the top bar: GPU use, GPU memory (VRAM) and temperature, live (hover for details)
+- Updates are faster and more reliable: PyTorch's server is only contacted when PyTorch itself needs fixing, and if PyTorch can't be downloaded the other packages are still updated
+
 ## 2.2.0
 - Variables panel also lists your functions and classes, and one odd object can no longer freeze the list
 - Every notebook is also saved as a .py file next to it (turn off in Molab menu > Settings)
