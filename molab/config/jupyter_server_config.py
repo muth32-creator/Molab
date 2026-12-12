@@ -60,6 +60,9 @@ c.LabApp.check_for_updates_class = "molab_server.MolabUpdateNotice"
 # Each notebook is also saved as a .py file next to it (Molab menu > Settings to turn off)
 c.ContentsManager.post_save_hook = "molab_server.save_py_copy"
 
+# Molab's own add-ons (the GPU meter in the top bar)
+c.LabApp.extra_labextensions_path = [str(HERE / "labextensions")]
+
 # --- Molab look --------------------------------------------------------------
 c.LabApp.custom_css = True                            # loads config/custom/custom.css
 c.ServerApp.extra_static_paths = [str(HERE / "static")]  # Molab tab icons

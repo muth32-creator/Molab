@@ -2,6 +2,7 @@
 
     /molab/about          the Updates and Settings page (opened from the Molab menu)
     POST /molab/settings  changes a setting (e.g. "also save notebooks as .py files")
+    /molab/gpu            GPU use, memory and temperature for the top-bar GPU meter
     /molab/version        {"version": ..., "latest": ...} as JSON
     POST /molab/update    asks Molab to update: the server stops, the launcher (the black
                           window) installs the new version and starts Molab again
@@ -89,6 +90,91 @@ def save_py_copy(model=None, os_path=None, contents_manager=None, **kwargs):
     except Exception as e:  # never let this get in the way of saving the notebook
         if contents_manager is not None:
             contents_manager.log.warning("Molab could not write the .py copy: %s", e)
+
+
+# --- GPU meter ------------------------------------------------------------------
+_gpu = {"t": 0.0, "data": None, "nvml": None}
+
+
+def _gpus_from_nvml() -> list | None:
+    """Ask the NVIDIA driver directly (fast). None if NVML can't be used."""
+    if _gpu["nvml"] is False:
+        return None
+    try:
+        if _gpu["nvml"] is None:
+            import pynvml
+
+            pynvml.nvmlInit()
+            _gpu["nvml"] = pynvml
+        nv = _gpu["nvml"]
+        out = []
+        for i in range(nv.nvmlDeviceGetCount()):
+            h = nv.nvmlDeviceGetHandleByIndex(i)
+            name = nv.nvmlDeviceGetName(h)
+            mem = nv.nvmlDeviceGetMemoryInfo(h)
+            try:
+                temp = int(nv.nvmlDeviceGetTemperature(h, nv.NVML_TEMPERATURE_GPU))
+            except Exception:
+                temp = None
+            out.append({
+                "name": name.decode() if isinstance(name, bytes) else str(name),
+                "util": int(nv.nvmlDeviceGetUtilizationRates(h).gpu),
+                "mem_used": int(mem.used // 2**20), "mem_total": int(mem.total // 2**20), "temp": temp,
+            })
+        return out
+    except Exception:
+        _gpu["nvml"] = False
+        return None
+
+
+def _gpus_from_nvidia_smi() -> list:
+    """Fallback: the nvidia-smi tool that comes with the driver."""
+    import os
+    import shutil
+    import subprocess
+
+    exe = shutil.which("nvidia-smi")
+    if not exe and os.name == "nt":
+        p = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "nvidia-smi.exe"
+        exe = str(p) if p.exists() else None
+    if not exe:
+        return []
+    r = subprocess.run(
+        [exe, "--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu",
+         "--format=csv,noheader,nounits"],
+        capture_output=True, text=True, errors="replace", timeout=8,
+        creationflags=0x08000000 if os.name == "nt" else 0,  # no console window flash
+    )
+    out = []
+    for line in r.stdout.strip().splitlines():
+        parts = [x.strip() for x in line.split(",")]
+        if len(parts) < 5:
+            continue
+
+        def num(x):
+            try:
+                return int(float(x))
+            except ValueError:
+                return None
+
+        out.append({"name": parts[0], "util": num(parts[1]) or 0, "mem_used": num(parts[2]) or 0,
+                    "mem_total": num(parts[3]) or 0, "temp": num(parts[4])})
+    return out
+
+
+def gpu_status() -> dict:
+    import time
+
+    now = time.time()
+    if _gpu["data"] is None or now - _gpu["t"] > 1.5:
+        gpus = _gpus_from_nvml()
+        if gpus is None:
+            try:
+                gpus = _gpus_from_nvidia_smi()
+            except Exception:
+                gpus = []
+        _gpu.update(t=now, data={"available": bool(gpus), "gpus": gpus})
+    return _gpu["data"]
 
 
 async def latest_version() -> str | None:
@@ -207,6 +293,15 @@ class VersionHandler(JupyterHandler):
         self.finish(json.dumps({"version": launcher.local_version(), "latest": latest}))
 
 
+class GpuHandler(JupyterHandler):
+    @web.authenticated
+    async def get(self):
+        data = await asyncio.get_running_loop().run_in_executor(None, gpu_status)
+        self.set_header("Content-Type", "application/json")
+        self.set_header("Cache-Control", "no-store")
+        self.finish(json.dumps(data))
+
+
 class SettingsHandler(JupyterHandler):
     @web.authenticated
     def post(self):
@@ -259,6 +354,7 @@ def _load_jupyter_server_extension(serverapp):
         (url_path_join(base, "molab/version"), VersionHandler),
         (url_path_join(base, "molab/update"), UpdateHandler),
         (url_path_join(base, "molab/settings"), SettingsHandler),
+        (url_path_join(base, "molab/gpu"), GpuHandler),
     ])
     try:
         from jupyter_server import JUPYTER_SERVER_EVENTS_URI
