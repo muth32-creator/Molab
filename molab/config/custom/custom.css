@@ -1,0 +1,70 @@
+/* Molab look: logo + name in the top-left corner, a thin accent line under the top bar. */
+
+#jp-MainLogo {
+  width: auto !important;
+  min-width: 112px;
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px 0 8px;
+  box-sizing: border-box;
+}
+
+/* hide the default Jupyter mark, keep the clickable area */
+#jp-MainLogo > * {
+  display: none !important;
+}
+
+#jp-MainLogo::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  background: url("molab-logo.svg") center / contain no-repeat;
+}
+
+#jp-MainLogo::after {
+  content: "Molab";
+  flex: 0 0 auto;
+  font-family: var(--jp-ui-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  color: var(--jp-ui-font-color0);
+}
+
+#jp-top-panel {
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #6d28d9, #0ea5e9) 1;
+}
+
+/* Molab accent colour (light theme) instead of JupyterLab blue */
+:root:root body[data-jp-theme-light="true"] {
+  --jp-brand-color0: #4c1d95;
+  --jp-brand-color1: #6d28d9;
+  --jp-brand-color2: #a78bfa;
+  --jp-brand-color3: #ddd6fe;
+}
+
+/* softer, rounded code cells */
+.jp-CodeCell .jp-InputArea-editor {
+  border-radius: 8px;
+}
+.jp-Notebook .jp-Cell.jp-mod-active .jp-InputArea-editor {
+  border-color: var(--jp-brand-color2);
+}
+
+/* the run button on each cell, a little more visible */
+.jp-cell-toolbar [data-command="notebook:run-cell"] svg {
+  fill: var(--jp-brand-color1);
+}
+
+/* Variables panel: give name / type / shape enough room, let the value column take the rest */
+.jp-VarInspector [role="row"] {
+  grid-template-columns: 26px 26px minmax(80px, 1.2fr) minmax(72px, 1fr) minmax(56px, 0.7fr) minmax(120px, 1.3fr) minmax(120px, 3fr) !important;
+}
+.jp-VarInspector .jp-VarInspector-varName,
+.jp-VarInspector .jp-VarInspector-type {
+  overflow-wrap: anywhere;
+}
