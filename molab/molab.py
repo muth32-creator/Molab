@@ -71,6 +71,7 @@ JUPYTER_PACKAGES = [
     "black",
     "isort",
     "lckr-jupyterlab-variableinspector==3.2.4",
+    "nvidia-ml-py",  # reads GPU use / memory / temperature from the NVIDIA driver (GPU meter)
 ]
 # (No ipywidgets: cells run on the server, where widgets can't be drawn. Progress bars
 #  from tqdm, tqdm.auto and tqdm.notebook are shown as text bars instead.)
@@ -388,9 +389,13 @@ def cmd_install(args: argparse.Namespace) -> int:
         step(2, total, "Checking packages - downloads only what changed")
     else:
         step(2, total, "PyTorch for your GPU + JupyterLab + data libraries  (big download: 2-3 GB, takes a while)")
-    cmd = [uv, "pip", "install", "--python", str(py), *TORCH_PACKAGES, *JUPYTER_PACKAGES, *DATA_PACKAGES]
-    if args.torch_backend != "pypi":
-        cmd += ["--torch-backend", args.torch_backend]
+    if args.refresh and not args.upgrade:
+        # an update: PyTorch is already there, so only Molab's own packages are checked
+        cmd = [uv, "pip", "install", "--python", str(py), *JUPYTER_PACKAGES, *DATA_PACKAGES]
+    else:
+        cmd = [uv, "pip", "install", "--python", str(py), *TORCH_PACKAGES, *JUPYTER_PACKAGES, *DATA_PACKAGES]
+        if args.torch_backend != "pypi":
+            cmd += ["--torch-backend", args.torch_backend]
     if args.upgrade or args.torch_backend != "auto":
         # fetch PyTorch again (newest build, or a different GPU build than before)
         for pkg in TORCH_PACKAGES:
@@ -767,6 +772,9 @@ def cmd_update(args: argparse.Namespace) -> int:
         say("  Your NVIDIA GPU isn't usable by the current PyTorch - getting the right build (big download).")
         cmd.append("--upgrade")
     code = subprocess.run(cmd).returncode
+    if code != 0 and "--upgrade" in cmd:
+        say("  PyTorch could not be downloaded right now - refreshing the other packages only.")
+        code = subprocess.run(cmd[:-1]).returncode
 
     if new_version:
         notes = changelog_for(new_version)
