@@ -1,0 +1,86 @@
+{
+  "@jupyterlab/apputils-extension:notification": {
+    "fetchNews": "false",
+    "checkForUpdates": true
+  },
+  "@jupyterlab/docmanager-extension:plugin": {
+    "autosaveInterval": 30
+  },
+  "@jupyterlab/codemirror-extension:plugin": {
+    "defaultConfig": {
+      "autoClosingBrackets": true,
+      "matchBrackets": true,
+      "codeFolding": true
+    }
+  },
+  "@jupyterlab/notebook-extension:tracker": {
+    "autoStartDefaultKernel": true,
+    "recordTiming": true,
+    "codeCellConfig": {
+      "lineNumbers": true,
+      "lineWrap": false,
+      "autoClosingBrackets": true,
+      "codeFolding": true
+    }
+  },
+  "@jupyterlab/completer-extension:manager": {
+    "autoCompletion": true,
+    "showDocumentationPanel": true
+  },
+  "@jupyterlab/cell-toolbar-extension:plugin": {
+    "toolbar": [
+      {
+        "name": "run-cell",
+        "command": "notebook:run-cell",
+        "icon": "ui-components:run",
+        "rank": 0
+      }
+    ]
+  },
+  "@jupyter-server/resource-usage:topbar-item": {
+    "enable": true
+  },
+  "jupyterlab-execute-time:settings": {
+    "showDate": false
+  },
+  "@jupyterlab/notebook-extension:panel": {
+    "toolbar": [
+      {
+        "name": "variables",
+        "command": "variableinspector:open",
+        "icon": "ui-components:list",
+        "label": "Variables",
+        "rank": 45
+      }
+    ]
+  },
+  "@jupyterlab/mainmenu-extension:plugin": {
+    "menus": [
+      {
+        "id": "jp-mainmenu-molab",
+        "label": "Molab",
+        "rank": 1100,
+        "items": [
+          {
+            "command": "help:open",
+            "args": {
+              "url": "/molab/about",
+              "text": "Check for updates",
+              "newBrowserTab": true
+            },
+            "rank": 0
+          },
+          {
+            "command": "help:open",
+            "args": {
+              "url": "/molab/about#settings",
+              "text": "Settings",
+              "newBrowserTab": true
+            },
+            "rank": 1
+          }
+        ]
+      }
+    ]
+  }
+}
