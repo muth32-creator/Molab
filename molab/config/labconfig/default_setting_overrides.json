@@ -74,7 +74,7 @@
             "command": "help:open",
             "args": {
               "url": "/molab/about#settings",
-              "text": "Settings",
+              "text": "Molab settings (.py copies)",
               "newBrowserTab": true
             },
             "rank": 1
@@ -82,5 +82,26 @@
         ]
       }
     ]
+  },
+  "@jupyter-lsp/jupyterlab-lsp:plugin": {
+    "language_servers": {
+      "pylsp": {
+        "serverSettings": {
+          "pylsp.plugins.pyflakes.enabled": true,
+          "pylsp.plugins.pycodestyle.enabled": false,
+          "pylsp.plugins.mccabe.enabled": false,
+          "pylsp.plugins.flake8.enabled": false,
+          "pylsp.plugins.pylint.enabled": false,
+          "pylsp.plugins.pydocstyle.enabled": false,
+          "pylsp.plugins.autopep8.enabled": false,
+          "pylsp.plugins.yapf.enabled": false,
+          "pylsp.plugins.rope_autoimport.enabled": false
+        }
+      }
+    }
+  },
+  "@jupyter-lsp/jupyterlab-lsp:hover": {
+    "autoActivate": true,
+    "delay": 600
   }
 }
