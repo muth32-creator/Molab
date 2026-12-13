@@ -1,5 +1,8 @@
 # Molab - what's new
 
+## 2.5.0
+- A Run button on every .py file, like VS Code: it saves the file and runs all of it in a console underneath. The console keeps your variables, and Shift+Enter there runs just the current line
+
 ## 2.4.0
 - Fixed: Molab dropped its connections to the browser 30 seconds after opening them. Notebooks reconnected by themselves, but the code tools gave up - that's why Jump to definition stayed grey
 - Jump to definition, like VS Code / PyCharm: click a name and press Ctrl+B (or Alt+click) to open a package's source code in a new tab, read-only. Works on Windows without any links or settings

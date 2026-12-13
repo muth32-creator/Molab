@@ -45,6 +45,7 @@ If Windows says *"Windows protected your PC"*, click **More info**, then **Run a
 - **CPU / RAM / GPU meter** in the top-right corner: GPU use, GPU memory (VRAM) and temperature, updated every 2 seconds. Hover over it for the exact numbers.
 - **Line numbers** in code cells.
 - **Colour themes:** *Settings > Theme* has **Molab Space** (a starry dark theme with neon colours), **Molab Dark** and **Molab Light**, next to JupyterLab's own.
+- **Run button for .py files:** open any `.py` file and click **Run** at the top. The whole file runs in a console underneath, like VS Code's Run Python File.
 - **Terminal** (*File > New > Terminal*): use plain `pip install ...` there (no `%`). `python3` works too.
 
 ## Coming from Colab
