@@ -1,12 +1,12 @@
 {
   "name": "molab-tools",
-  "version": "1.0.0",
-  "description": "Molab: package code opened with Jump to definition is shown read-only",
+  "version": "1.1.0",
+  "description": "Molab: Run button for .py files; package code opened with Jump to definition is read-only",
   "license": "BSD-3-Clause",
   "jupyterlab": {
     "extension": true,
     "_build": {
-      "load": "static/remoteEntry.1-0-0.js",
+      "load": "static/remoteEntry.1-1-0.js",
       "extension": "./extension"
     }
   }
