@@ -40,13 +40,16 @@ If Windows says *"Windows protected your PC"*, click **More info**, then **Run a
 - **Suggestions while you type,** like Colab. Press **Shift + Tab** to see a function's help.
 - **▶ run button on every cell,** and the **run time** shown under each cell.
 - **Format notebook** button to tidy your code, and a **Variables** button that lists every variable, function and class (like Colab's {x} panel).
-- **.py copies:** each notebook is also saved as a `.py` file next to it, with `# %%` cells that VS Code can run. A `.py` file you wrote yourself is never overwritten. Turn it off in **Molab menu > Settings**.
+- **Jump to definition, like VS Code / PyCharm:** click a name and press **Ctrl + B** (or **Alt + click**) to open the package's source code in a new tab, read-only. Rest the mouse on a name for its docs; real mistakes get a wavy underline.
+- **.py copies:** each notebook is also saved as a `.py` file next to it, with `# %%` cells that VS Code can run. A `.py` file you wrote yourself is never overwritten. Turn it off in **Molab menu > Molab settings**.
 - **CPU / RAM / GPU meter** in the top-right corner: GPU use, GPU memory (VRAM) and temperature, updated every 2 seconds. Hover over it for the exact numbers.
 - **Line numbers** in code cells.
+- **Colour themes:** *Settings > Theme* has **Molab Space** (a starry dark theme with neon colours), **Molab Dark** and **Molab Light**, next to JupyterLab's own.
+- **Terminal** (*File > New > Terminal*): use plain `pip install ...` there (no `%`). `python3` works too.
 
 ## Coming from Colab
 
-- `%pip install something` installs into Molab's own Python, and nothing else on your PC is touched. Restart the kernel afterwards.
+- `%pip install something` installs into Molab's own Python, and nothing else on your PC is touched. Restart the kernel afterwards. In Molab's Terminal, use plain `pip install something` (no `%`).
 - **Files:** read them straight from disk, e.g. `pd.read_csv("D:/datasets/train.csv")`, or drag files into the file browser on the left. You don't need to upload anything or mount Google Drive.
 - **Your Colab notebooks:** in Colab, choose *File > Download > Download .ipynb*, then put the file in `Molab\notebooks`. Delete any `from google.colab import ...` / `drive.mount(...)` lines.
 - **Progress bars:** `tqdm`, `tqdm.auto` and `tqdm.notebook` all show as text bars that keep updating even with the tab closed. Interactive widgets (ipywidgets sliders, buttons) don't work in Molab.

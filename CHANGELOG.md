@@ -1,5 +1,15 @@
 # Molab - what's new
 
+## 2.4.0
+- Fixed: Molab dropped its connections to the browser 30 seconds after opening them. Notebooks reconnected by themselves, but the code tools gave up - that's why Jump to definition stayed grey
+- Jump to definition, like VS Code / PyCharm: click a name and press Ctrl+B (or Alt+click) to open a package's source code in a new tab, read-only. Works on Windows without any links or settings
+- Hover over a name to see its docs; real mistakes (misspelled names, missing imports) get a wavy underline
+- The Molab page shows whether these code tools work, and the black window says so if they don't
+- If the installer ever gets the CPU-only PyTorch on a PC with an NVIDIA GPU, it now fetches the GPU build by itself
+- New colour themes in Settings > Theme: Molab Space (stars, nebula glow and neon colours), Molab Dark and Molab Light
+- Terminal on Windows: no more red "Missing type name after '['" errors when it opens, it no longer disconnects after 30 seconds, and python3 works like python
+- The Molab menu item is now called "Molab settings (.py copies)", so it isn't confused with JupyterLab's Settings menu
+
 ## 2.2.1
 - GPU meter in the top bar: GPU use, GPU memory (VRAM) and temperature, live (hover for details)
 - Updates are faster and more reliable: PyTorch's server is only contacted when PyTorch itself needs fixing, and if PyTorch can't be downloaded the other packages are still updated
