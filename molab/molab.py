@@ -72,6 +72,10 @@ JUPYTER_PACKAGES = [
     "isort",
     "lckr-jupyterlab-variableinspector==3.2.4",
     "nvidia-ml-py",  # reads GPU use / memory / temperature from the NVIDIA driver (GPU meter)
+    # code tools: Jump to definition (Ctrl+B), hover docs, error underlines
+    "jupyterlab-lsp==5.3.0",
+    "jupyter-lsp==2.3.1",
+    "python-lsp-server[pyflakes]==1.15.0",
 ]
 # (No ipywidgets: cells run on the server, where widgets can't be drawn. Progress bars
 #  from tqdm, tqdm.auto and tqdm.notebook are shown as text bars instead.)
@@ -287,6 +291,19 @@ def prepare_state() -> None:
     shutil.copyfile(ENGINE / "ipython_startup.py", startup / "00-molab.py")
 
 
+def add_python3_command() -> None:
+    """On Windows, typing python3 in Molab's terminal opened the Microsoft Store ("Python was not
+    found"). Molab's Python folder gets a python3.exe too, so python3 works like python."""
+    if not IS_WIN:
+        return
+    scripts = venv_bin()
+    for name in ("python3.exe", "python3.12.exe"):
+        target = scripts / name
+        if (scripts / "python.exe").is_file() and not target.exists():
+            with contextlib.suppress(OSError):
+                shutil.copy2(scripts / "python.exe", target)
+
+
 def import_old_notebooks() -> None:
     """Copy notebooks from an earlier "Mo Colab" install (e.g. C:\\MoColab) - the old copy is left as it is."""
     for old in (HOME.parent / "MoColab" / "notebooks", HOME.parent / "MoColab" / "MoColab" / "notebooks"):
@@ -404,11 +421,23 @@ def cmd_install(args: argparse.Namespace) -> int:
     if gpu and args.torch_backend == "auto" and not env.get("UV_CUDA_DRIVER_VERSION"):
         env["UV_CUDA_DRIVER_VERSION"] = gpu["driver"]  # tell uv the driver we found, so it picks a CUDA build
     run(cmd, env=env)
+    if gpu and args.torch_backend == "auto" and TORCH_PACKAGES[0] in cmd and torch_is_cpu_only(py):
+        # the automatic choice gave the CPU-only build although there is an NVIDIA GPU: pick it ourselves
+        backend = backend_for_driver(gpu["driver"])
+        say(f"\n  PyTorch came without GPU support - getting the {backend} build for your "
+            f"{gpu['name']} instead (big download).")
+        fix = [uv, "pip", "install", "--python", str(py), *TORCH_PACKAGES, "--torch-backend", backend]
+        for pkg in TORCH_PACKAGES:
+            fix += ["--upgrade-package", pkg, "--reinstall-package", pkg]
+        if subprocess.run(fix, env=env).returncode != 0:
+            warn(f"Could not get the {backend} build. Molab still works, on the CPU. To retry later run:\n"
+                 f"    {INSTALLER} --upgrade --torch-backend {backend}")
 
     step(3, total, "Molab settings")
     write_kernelspec()
     dock_variables_panel_right()
     prepare_state()
+    add_python3_command()
     welcome = NOTEBOOKS / WELCOME
     if not welcome.exists():
         shutil.copyfile(ENGINE / "templates" / WELCOME, welcome)
@@ -706,6 +735,28 @@ def apply_new_kit(src: dict) -> str:
                     os.chmod(HOME / name, 0o755)  # unzipping drops the "executable" flag
     say(f"  Backup of the previous version: {backup}")
     return new_version
+
+
+def torch_is_cpu_only(py: Path) -> bool:
+    """True when the installed PyTorch is the CPU-only build (e.g. 2.15.0+cpu)."""
+    r = subprocess.run([str(py), "-c", "import torch; print(torch.version.cuda)"],
+                       capture_output=True, text=True, errors="replace")
+    return r.returncode == 0 and r.stdout.strip() == "None"
+
+
+def backend_for_driver(driver: str) -> str:
+    """The PyTorch CUDA build that an NVIDIA driver version can run."""
+    try:
+        major = int(str(driver).split(".")[0])
+    except ValueError:
+        return "cu130"
+    if major >= 595:
+        return "cu132"
+    if major >= 580:
+        return "cu130"
+    if major >= 570:
+        return "cu128"  # also covers RTX 50-series cards on older drivers
+    return "cu126"
 
 
 def torch_needs_gpu_fix(py: Path) -> bool:
