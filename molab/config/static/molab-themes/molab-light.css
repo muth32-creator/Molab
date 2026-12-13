@@ -1,0 +1,64 @@
+/* Molab Light - JupyterLab Light with Molab's violet: soft lavender panels, violet accents
+   and code colours. Loaded on top of JupyterLab Light. */
+
+:root:root {
+  --jp-layout-color0: #ffffff;
+  --jp-layout-color1: #ffffff;
+  --jp-layout-color2: #f5f3ff;
+  --jp-layout-color3: #e4dffa;
+  --jp-layout-color4: #c9c0ef;
+
+  --jp-border-color0: #b8addf;
+  --jp-border-color1: #d6cff0;
+  --jp-border-color2: #e7e2f8;
+  --jp-border-color3: #f1eefc;
+
+  --jp-ui-font-color1: rgba(30, 20, 60, 0.87);
+  --jp-content-font-color1: rgba(30, 20, 60, 0.87);
+
+  --jp-brand-color0: #4c1d95;
+  --jp-brand-color1: #6d28d9;
+  --jp-brand-color2: #a78bfa;
+  --jp-brand-color3: #ddd6fe;
+  --jp-brand-color4: #f3efff;
+  --jp-accent-color0: #831843;
+  --jp-accent-color1: #db2777;
+  --jp-accent-color2: #f472b6;
+  --jp-accent-color3: #fce7f3;
+
+  --jp-cell-editor-background: #f8f6ff;
+  --jp-cell-editor-active-background: #f5f2ff;
+  --jp-cell-editor-border-color: #e1dbf7;
+  --jp-cell-editor-active-border-color: #a78bfa;
+  --jp-cell-inprompt-font-color: #6d28d9;
+  --jp-cell-outprompt-font-color: #db2777;
+  --jp-notebook-select-background: #ede9fe;
+  --jp-notebook-multiselected-color: #ede9fe;
+  --jp-input-active-border-color: #8b5cf6;
+  --jp-content-link-color: #6d28d9;
+  --jp-content-link-hover-color: #db2777;
+  --jp-editor-selected-background: #e4dcff;
+  --jp-editor-selected-focused-background: #d8ccff;
+
+  --jp-mirror-editor-keyword-color: #7c3aed;
+  --jp-mirror-editor-def-color: #1d4ed8;
+  --jp-mirror-editor-builtin-color: #0e7490;
+  --jp-mirror-editor-string-color: #b45309;
+  --jp-mirror-editor-number-color: #be185d;
+  --jp-mirror-editor-atom-color: #be185d;
+  --jp-mirror-editor-operator-color: #a21caf;
+  --jp-mirror-editor-comment-color: #7c7494;
+  --jp-mirror-editor-meta-color: #a21caf;
+}
+
+.jp-Notebook .jp-Cell.jp-mod-active .jp-Collapser {
+  background: linear-gradient(180deg, #a78bfa, #6d28d9);
+  border-radius: 3px;
+}
+.lm-DockPanel-tabBar .lm-TabBar-tab.lm-mod-current {
+  border-top: 2px solid #8b5cf6;
+}
+.jp-RenderedMarkdown h1,
+.jp-RenderedMarkdown h2 {
+  color: #4c1d95;
+}

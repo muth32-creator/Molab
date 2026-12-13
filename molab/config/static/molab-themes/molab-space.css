@@ -1,0 +1,256 @@
+/* Molab Space - a deep-space dark theme: stars and nebula glow behind your notebook,
+   neon violet / cyan / pink accents and colourful code. Loaded on top of JupyterLab Dark. */
+
+:root:root {
+  /* the night sky */
+  --molab-space-bg: #05060f;
+  --molab-space-violet: #a78bfa;
+  --molab-space-cyan: #22d3ee;
+  --molab-space-pink: #f472b6;
+  --molab-space-gold: #facc15;
+  --molab-space-lime: #4ade80;
+  --molab-space-rainbow: linear-gradient(90deg, #f472b6, #a78bfa, #22d3ee, #4ade80, #facc15);
+
+  --jp-layout-color0: #070918;
+  --jp-layout-color1: #0b0e22;
+  --jp-layout-color2: #131737;
+  --jp-layout-color3: #1d2251;
+  --jp-layout-color4: #2a306c;
+
+  --jp-inverse-layout-color0: #ffffff;
+  --jp-inverse-layout-color1: #f1f0ff;
+  --jp-inverse-layout-color2: #d9dbff;
+  --jp-inverse-layout-color3: #b6bbef;
+  --jp-inverse-layout-color4: #8c92cc;
+
+  --jp-ui-font-color0: #f7f5ff;
+  --jp-ui-font-color1: #e3e5ff;
+  --jp-ui-font-color2: #aeb4e8;
+  --jp-ui-font-color3: #7d84c0;
+  --jp-content-font-color0: #f7f5ff;
+  --jp-content-font-color1: #e6e8ff;
+  --jp-content-font-color2: #b3b9ea;
+  --jp-content-font-color3: #8088c4;
+
+  --jp-border-color0: #444b96;
+  --jp-border-color1: #30367a;
+  --jp-border-color2: #232861;
+  --jp-border-color3: #191d49;
+  --jp-inverse-border-color: #c7caff;
+
+  --jp-brand-color0: #c4b5fd;
+  --jp-brand-color1: #8b5cf6;
+  --jp-brand-color2: #7c3aed;
+  --jp-brand-color3: #4c1d95;
+  --jp-brand-color4: #2e1065;
+
+  --jp-accent-color0: #a5f3fc;
+  --jp-accent-color1: #22d3ee;
+  --jp-accent-color2: #0891b2;
+  --jp-accent-color3: #164e63;
+
+  --jp-warn-color0: #fbbf24;
+  --jp-warn-color1: #f59e0b;
+  --jp-warn-color2: #b45309;
+  --jp-warn-color3: #78350f;
+  --jp-error-color0: #fb7185;
+  --jp-error-color1: #f43f5e;
+  --jp-error-color2: #be123c;
+  --jp-error-color3: #881337;
+  --jp-success-color0: #86efac;
+  --jp-success-color1: #4ade80;
+  --jp-success-color2: #16a34a;
+  --jp-success-color3: #14532d;
+  --jp-info-color0: #7dd3fc;
+  --jp-info-color1: #38bdf8;
+  --jp-info-color2: #0284c7;
+  --jp-info-color3: #0c4a6e;
+
+  --jp-cell-editor-background: rgba(16, 19, 50, 0.88);
+  --jp-cell-editor-active-background: rgba(21, 25, 66, 0.94);
+  --jp-cell-editor-border-color: #2b3170;
+  --jp-cell-editor-active-border-color: #a78bfa;
+  --jp-cell-inprompt-font-color: #22d3ee;
+  --jp-cell-outprompt-font-color: #f472b6;
+  --jp-notebook-select-background: rgba(124, 58, 237, 0.28);
+  --jp-notebook-multiselected-color: rgba(124, 58, 237, 0.32);
+  --jp-rendermime-error-background: rgba(244, 63, 94, 0.16);
+  --jp-rendermime-table-row-background: rgba(30, 35, 81, 0.55);
+  --jp-rendermime-table-row-hover-background: rgba(124, 58, 237, 0.25);
+
+  --jp-input-background: #10142f;
+  --jp-input-hover-background: #161b40;
+  --jp-input-active-background: #161b40;
+  --jp-input-border-color: #353b84;
+  --jp-input-active-border-color: #a78bfa;
+  --jp-input-active-box-shadow-color: rgba(167, 139, 250, 0.35);
+  --jp-toolbar-background: rgba(11, 14, 34, 0.92);
+  --jp-toolbar-border-color: #232861;
+  --jp-toolbar-active-background: #1d2251;
+  --jp-dialog-background: rgba(3, 4, 12, 0.6);
+
+  --jp-content-link-color: #7dd3fc;
+  --jp-content-link-hover-color: #f472b6;
+  --jp-content-link-visited-color: #c4b5fd;
+  --jp-editor-cursor-color: #f0abfc;
+  --jp-editor-selected-background: rgba(124, 58, 237, 0.30);
+  --jp-editor-selected-focused-background: rgba(124, 58, 237, 0.45);
+  --jp-search-selected-match-background-color: #f472b6;
+  --jp-search-unselected-match-background-color: rgba(34, 211, 238, 0.35);
+  --jp-scrollbar-background-color: #0b0e22;
+  --jp-scrollbar-thumb-color: 90, 70, 180;
+
+  /* colourful code */
+  --jp-mirror-editor-keyword-color: #f472b6;
+  --jp-mirror-editor-atom-color: #fb923c;
+  --jp-mirror-editor-number-color: #fb923c;
+  --jp-mirror-editor-def-color: #a78bfa;
+  --jp-mirror-editor-variable-color: #e6e8ff;
+  --jp-mirror-editor-variable-2-color: #c4b5fd;
+  --jp-mirror-editor-variable-3-color: #5eead4;
+  --jp-mirror-editor-punctuation-color: #a5b4fc;
+  --jp-mirror-editor-property-color: #7dd3fc;
+  --jp-mirror-editor-operator-color: #e879f9;
+  --jp-mirror-editor-comment-color: #7480bf;
+  --jp-mirror-editor-string-color: #fde047;
+  --jp-mirror-editor-string-2-color: #fdba74;
+  --jp-mirror-editor-meta-color: #f0abfc;
+  --jp-mirror-editor-qualifier-color: #5eead4;
+  --jp-mirror-editor-builtin-color: #22d3ee;
+  --jp-mirror-editor-bracket-color: #a5b4fc;
+  --jp-mirror-editor-tag-color: #f472b6;
+  --jp-mirror-editor-attribute-color: #5eead4;
+  --jp-mirror-editor-header-color: #a78bfa;
+  --jp-mirror-editor-quote-color: #4ade80;
+  --jp-mirror-editor-link-color: #7dd3fc;
+  --jp-mirror-editor-error-color: #fb7185;
+  --jp-mirror-editor-hr-color: #444b96;
+}
+
+/* stars + nebula behind the notebooks */
+#jp-main-dock-panel {
+  background:
+    radial-gradient(1.2px 1.2px at 12% 18%, #ffffff 60%, transparent 100%) 0 0 / 230px 230px,
+    radial-gradient(1px 1px at 63% 44%, #c7d2fe 60%, transparent 100%) 0 0 / 230px 230px,
+    radial-gradient(1.4px 1.4px at 37% 81%, #fbcfe8 60%, transparent 100%) 0 0 / 310px 310px,
+    radial-gradient(1px 1px at 88% 12%, #a5f3fc 60%, transparent 100%) 0 0 / 310px 310px,
+    radial-gradient(1.8px 1.8px at 74% 67%, #ffffff 55%, transparent 100%) 0 0 / 470px 470px,
+    radial-gradient(1px 1px at 25% 56%, #e9d5ff 60%, transparent 100%) 0 0 / 470px 470px,
+    radial-gradient(1.2px 1.2px at 51% 9%, #fef9c3 60%, transparent 100%) 0 0 / 590px 590px,
+    radial-gradient(1px 1px at 8% 72%, #ffffff 60%, transparent 100%) 0 0 / 170px 190px,
+    radial-gradient(1px 1px at 46% 28%, #bae6fd 60%, transparent 100%) 0 0 / 260px 210px,
+    radial-gradient(1.5px 1.5px at 93% 52%, #f5d0fe 55%, transparent 100%) 0 0 / 390px 350px,
+    radial-gradient(2.2px 2.2px at 31% 37%, rgba(255, 255, 255, 0.9) 40%, transparent 100%) 0 0 / 730px 650px,
+    radial-gradient(ellipse 55% 45% at 12% 18%, rgba(124, 58, 237, 0.38), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 85%, rgba(236, 72, 153, 0.26), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 72% 8%, rgba(34, 211, 238, 0.18), transparent 70%),
+    radial-gradient(ellipse 35% 30% at 30% 95%, rgba(74, 222, 128, 0.08), transparent 70%),
+    var(--molab-space-bg);
+}
+
+/* let the sky show through the open document, keep the code readable */
+#jp-main-dock-panel .lm-DockPanel-widget,
+#jp-main-dock-panel .jp-MainAreaWidget,
+#jp-main-dock-panel .jp-NotebookPanel-notebook,
+#jp-main-dock-panel .jp-Notebook,
+#jp-main-dock-panel .jp-WindowedPanel-outer,
+#jp-main-dock-panel .jp-Launcher,
+#jp-main-dock-panel .jp-Launcher-body,
+#jp-main-dock-panel .jp-Launcher-content {
+  background: transparent;
+}
+#jp-main-dock-panel .jp-FileEditor,
+#jp-main-dock-panel .jp-OutputArea-output pre {
+  background-color: transparent;
+}
+#jp-main-dock-panel .jp-Terminal {
+  background: var(--jp-layout-color0);
+}
+.jp-LauncherCard:hover {
+  box-shadow: 0 0 0 1px #a78bfa, 0 0 18px rgba(167, 139, 250, 0.45);
+}
+#jp-main-dock-panel .jp-FileEditor .cm-editor {
+  background: rgba(10, 12, 32, 0.86);
+}
+.jp-Notebook .jp-Cell .jp-InputArea-editor {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.10), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.jp-Notebook .jp-Cell.jp-mod-active .jp-InputArea-editor {
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.55), 0 0 18px rgba(167, 139, 250, 0.25);
+}
+.jp-Notebook .jp-Cell.jp-mod-active .jp-Collapser {
+  background: linear-gradient(180deg, #f472b6, #a78bfa, #22d3ee);
+  border-radius: 3px;
+}
+/* a dark glass behind outputs and text so no star looks like a dot in your results */
+.jp-Notebook .jp-Cell-outputWrapper .jp-OutputArea,
+.jp-Notebook .jp-MarkdownCell .jp-RenderedMarkdown {
+  background: rgba(7, 9, 24, 0.78);
+  border-radius: 10px;
+}
+
+/* rainbow line under the top bar, glowing logo */
+#jp-top-panel {
+  background: linear-gradient(90deg, #0b0e22, #1a1446 45%, #0f1a3d 75%, #0b0e22);
+  border-image: var(--molab-space-rainbow) 1 !important;
+}
+#jp-MainLogo::after {
+  background: linear-gradient(90deg, #f0abfc, #a5f3fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+#jp-menu-panel {
+  background: transparent;
+}
+
+/* tabs: the open one gets a colourful underline */
+.lm-DockPanel-tabBar .lm-TabBar-tab.lm-mod-current {
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.25), rgba(11, 14, 34, 0.9));
+  border-top: 2px solid transparent;
+  border-image: var(--molab-space-rainbow) 1;
+}
+.jp-SideBar .lm-TabBar-tab.lm-mod-current {
+  box-shadow: inset 3px 0 0 #22d3ee;
+}
+
+/* headings in text cells */
+.jp-RenderedMarkdown h1,
+.jp-RenderedMarkdown h2 {
+  background: linear-gradient(90deg, #f0abfc, #a78bfa 40%, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.jp-RenderedMarkdown h3 {
+  color: #67e8f9;
+}
+.jp-RenderedMarkdown code {
+  color: #fde047;
+  background: rgba(124, 58, 237, 0.18);
+}
+
+/* buttons */
+.jp-Dialog-button.jp-mod-accept,
+.jp-mod-styled.jp-mod-accept {
+  background: linear-gradient(90deg, #7c3aed, #db2777);
+  border: 0;
+}
+.jp-cell-toolbar [data-command="notebook:run-cell"] svg {
+  fill: #22d3ee;
+}
+
+/* status bar + GPU meter */
+#jp-main-statusbar {
+  background: linear-gradient(90deg, #0b0e22, #171245 60%, #0b0e22);
+}
+#molab-gpu-meter .molab-gpu-fill {
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6);
+}
+
+/* scrollbars */
+[data-jp-theme-scrollbars="true"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed, #db2777);
+  border-radius: 6px;
+}

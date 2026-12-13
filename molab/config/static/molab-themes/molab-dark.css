@@ -1,0 +1,89 @@
+/* Molab Dark - JupyterLab Dark with Molab's violet: dark plum greys, violet accents,
+   easy-on-the-eyes code colours. Loaded on top of JupyterLab Dark. */
+
+:root:root {
+  --jp-layout-color0: #121019;
+  --jp-layout-color1: #17141f;
+  --jp-layout-color2: #221e2d;
+  --jp-layout-color3: #2e2940;
+  --jp-layout-color4: #3d3754;
+
+  --jp-ui-font-color0: #faf8ff;
+  --jp-ui-font-color1: #e7e3f3;
+  --jp-ui-font-color2: #b3acc8;
+  --jp-ui-font-color3: #8a83a0;
+  --jp-content-font-color0: #faf8ff;
+  --jp-content-font-color1: #e9e5f5;
+  --jp-content-font-color2: #b7b0cc;
+  --jp-content-font-color3: #8d86a3;
+
+  --jp-border-color0: #4a4361;
+  --jp-border-color1: #3a3450;
+  --jp-border-color2: #2d283f;
+  --jp-border-color3: #221e30;
+
+  --jp-brand-color0: #c4b5fd;
+  --jp-brand-color1: #8b5cf6;
+  --jp-brand-color2: #7c3aed;
+  --jp-brand-color3: #4c1d95;
+  --jp-brand-color4: #2e1065;
+  --jp-accent-color0: #c4b5fd;
+  --jp-accent-color1: #8b5cf6;
+  --jp-accent-color2: #6d28d9;
+  --jp-accent-color3: #3b0764;
+
+  --jp-cell-editor-background: #1b1826;
+  --jp-cell-editor-active-background: #201c2e;
+  --jp-cell-editor-border-color: #342e48;
+  --jp-cell-editor-active-border-color: #8b5cf6;
+  --jp-cell-inprompt-font-color: #a78bfa;
+  --jp-cell-outprompt-font-color: #f0abfc;
+  --jp-notebook-select-background: rgba(124, 58, 237, 0.22);
+  --jp-notebook-multiselected-color: rgba(124, 58, 237, 0.28);
+
+  --jp-input-background: #1b1826;
+  --jp-input-hover-background: #221e2f;
+  --jp-input-active-background: #221e2f;
+  --jp-input-active-border-color: #8b5cf6;
+  --jp-toolbar-background: #17141f;
+  --jp-toolbar-border-color: #2d283f;
+  --jp-toolbar-active-background: #2e2940;
+
+  --jp-content-link-color: #c4b5fd;
+  --jp-content-link-hover-color: #f0abfc;
+  --jp-editor-cursor-color: #c4b5fd;
+  --jp-editor-selected-background: rgba(139, 92, 246, 0.26);
+  --jp-editor-selected-focused-background: rgba(139, 92, 246, 0.40);
+  --jp-scrollbar-background-color: #17141f;
+  --jp-scrollbar-thumb-color: 110, 90, 160;
+
+  --jp-mirror-editor-keyword-color: #c084fc;
+  --jp-mirror-editor-def-color: #93c5fd;
+  --jp-mirror-editor-builtin-color: #67e8f9;
+  --jp-mirror-editor-string-color: #fcd34d;
+  --jp-mirror-editor-string-2-color: #fdba74;
+  --jp-mirror-editor-number-color: #f9a8d4;
+  --jp-mirror-editor-atom-color: #f9a8d4;
+  --jp-mirror-editor-operator-color: #f0abfc;
+  --jp-mirror-editor-comment-color: #8a83a0;
+  --jp-mirror-editor-property-color: #a5b4fc;
+  --jp-mirror-editor-variable-color: #ede9fe;
+  --jp-mirror-editor-variable-2-color: #ddd6fe;
+  --jp-mirror-editor-meta-color: #f0abfc;
+  --jp-mirror-editor-qualifier-color: #5eead4;
+}
+
+#jp-top-panel {
+  background: linear-gradient(90deg, #17141f, #221a36 50%, #17141f);
+}
+.jp-Notebook .jp-Cell.jp-mod-active .jp-Collapser {
+  background: linear-gradient(180deg, #c084fc, #7c3aed);
+  border-radius: 3px;
+}
+.lm-DockPanel-tabBar .lm-TabBar-tab.lm-mod-current {
+  border-top: 2px solid #8b5cf6;
+}
+.jp-RenderedMarkdown h1,
+.jp-RenderedMarkdown h2 {
+  color: #c4b5fd;
+}
