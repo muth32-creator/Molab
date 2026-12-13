@@ -29,7 +29,20 @@ c.MappingKernelManager.cull_idle_timeout = 0          # never shut down idle not
 c.MappingKernelManager.cull_busy = False
 c.ServerApp.shutdown_no_activity_timeout = 0          # never stop the server on its own
 c.TerminalManager.cull_inactive_timeout = 0           # never close idle terminals
-c.ServerApp.tornado_settings = {"ws_ping_timeout": 30000}   # (silences a harmless Tornado warning)
+# Connections to the browser are checked every 30 s and only dropped after 90 s of silence
+# (Jupyter's defaults). Molab 2.2 and older set the limit to 30 s, which dropped every
+# connection after its first check: kernels quietly reconnected, but the code tools gave up.
+import logging  # noqa: E402
+
+
+class _HideTornadoPingNote(logging.Filter):
+    """Tornado prints a harmless note about these numbers (its own pinging is not used)."""
+
+    def filter(self, record):
+        return "websocket_ping_timeout" not in record.getMessage()
+
+
+logging.getLogger("tornado.general").addFilter(_HideTornadoPingNote())
 # Allow big printouts (Jupyter's default throttles at 1 MB/s)
 c.ZMQChannelsWebsocketConnection.iopub_data_rate_limit = 1e7
 c.ZMQChannelsWebsocketConnection.iopub_msg_rate_limit = 1e4
@@ -62,6 +75,23 @@ c.ContentsManager.post_save_hook = "molab_server.save_py_copy"
 
 # Molab's own add-ons (the GPU meter in the top bar)
 c.LabApp.extra_labextensions_path = [str(HERE / "labextensions")]
+
+# --- Code tools: Jump to definition (Ctrl+B), hover docs, error underlines ------------
+# jupyterlab-lsp talks to the Python language server (pylsp). Package code that Jump to
+# definition opens lives outside the notebooks folder; Molab's contents manager serves it
+# read-only (molab_server.MolabContentsManager), so no link to the whole drive is needed.
+c.ServerApp.contents_manager_class = "molab_server.MolabContentsManager"
+try:
+    from jupyter_lsp.specs.python_lsp_server import PythonLSPServer
+
+    _pylsp = PythonLSPServer()(None)["pylsp"]
+    if _pylsp.get("argv"):
+        # Molab's own Python runs it (molab_pylsp.py); problems go to .molab/pylsp.log
+        _pylsp["argv"] = [sys.executable, str(HERE / "molab_pylsp.py"), "--log-file", str(STATE / "pylsp.log")]
+        _pylsp["display_name"] = "Python code tools (pylsp)"
+        c.LanguageServerManager.language_servers = {"pylsp": _pylsp}
+except Exception:  # code tools not installed: Molab works without them
+    pass
 
 # --- Molab look --------------------------------------------------------------
 c.LabApp.custom_css = True                            # loads config/custom/custom.css
