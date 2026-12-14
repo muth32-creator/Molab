@@ -43,7 +43,7 @@ If Windows says *"Windows protected your PC"*, click **More info**, then **Run a
 - **Jump to definition, like VS Code / PyCharm:** click a name and press **Ctrl + B** (or **Alt + click**) to open the package's source code in a new tab, read-only. Rest the mouse on a name for its docs; real mistakes get a wavy underline.
 - **.py copies:** each notebook is also saved as a `.py` file next to it, with `# %%` cells that VS Code can run. A `.py` file you wrote yourself is never overwritten. Turn it off in **Molab menu > Molab settings**.
 - **CPU / RAM / GPU meter** in the top-right corner: GPU use, GPU memory (VRAM) and temperature, updated every 2 seconds. Hover over it for the exact numbers.
-- **Line numbers** in code cells.
+- **Line numbers** in code cells, and **indentation guides**: thin lines show each indent level, and the block you're in lights up.
 - **Colour themes:** *Settings > Theme* has **Molab Space** (a starry dark theme with neon colours), **Molab Dark** and **Molab Light**, next to JupyterLab's own.
 - **Run button for .py files:** open any `.py` file and click **Run** at the top. The whole file runs in a console underneath, like VS Code's Run Python File.
 - **Terminal** (*File > New > Terminal*): use plain `pip install ...` there (no `%`). `python3` works too.

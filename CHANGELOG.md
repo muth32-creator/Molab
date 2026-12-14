@@ -1,5 +1,8 @@
 # Molab - what's new
 
+## 2.6.0
+- Indentation guides, like PyCharm and Colab: thin lines show each indent level in code, and the block your cursor is in lights up in violet
+
 ## 2.5.0
 - A Run button on every .py file, like VS Code: it saves the file and runs all of it in a console underneath. The console keeps your variables, and Shift+Enter there runs just the current line
 
