@@ -10,7 +10,19 @@
     "defaultConfig": {
       "autoClosingBrackets": true,
       "matchBrackets": true,
-      "codeFolding": true
+      "codeFolding": true,
+      "indent-guides": {
+        "highlightActiveBlock": true,
+        "hideFirstIndent": false,
+        "guideExtent": "Full scope",
+        "thickness": 1,
+        "colors": {
+          "light": "#d4cdee",
+          "dark": "#3d3a63",
+          "activeLight": "#8b5cf6",
+          "activeDark": "#a78bfa"
+        }
+      }
     }
   },
   "@jupyterlab/notebook-extension:tracker": {
