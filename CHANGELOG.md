@@ -1,5 +1,8 @@
 # Molab - what's new
 
+## 2.7.0
+- Faster print(): loops that print a lot run about twice as fast. Text still appears right away, and always before errors, plots and input() prompts. (Turn it off with the environment variable MOLAB_FAST_PRINT=0)
+
 ## 2.6.0
 - Indentation guides, like PyCharm and Colab: thin lines show each indent level in code, and the block your cursor is in lights up in violet
 
