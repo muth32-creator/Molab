@@ -76,6 +76,7 @@ JUPYTER_PACKAGES = [
     "jupyterlab-lsp==5.3.0",
     "jupyter-lsp==2.3.1",
     "python-lsp-server[pyflakes]==1.15.0",
+    "jupyterlab-indent-guides==0.1.0",  # PyCharm/Colab-style lines that show each indent level
 ]
 # (No ipywidgets: cells run on the server, where widgets can't be drawn. Progress bars
 #  from tqdm, tqdm.auto and tqdm.notebook are shown as text bars instead.)
