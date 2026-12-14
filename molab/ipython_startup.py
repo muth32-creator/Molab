@@ -76,3 +76,127 @@ def _molab_variables():
             out.append({"varName": name, "varType": type(obj).__name__, "varSize": "", "varShape": "",
                         "varContent": "(can't be shown)", "isMatrix": False, "isWidget": False})
     return json.dumps(out, ensure_ascii=False)
+
+
+# --- Faster print() ---------------------------------------------------------------------
+# In Jupyter every print() is handed to the kernel's output stream one by one, which costs
+# about 10 microseconds each (a plain terminal: about 1). Molab collects printed text for a
+# moment and passes it on in bigger pieces: loops that print a lot run several times faster.
+# Text still shows up within a twentieth of a second, and always before errors, plots,
+# input() prompts and the end of the cell. Turn it off with the environment variable
+# MOLAB_FAST_PRINT=0.
+def _molab_fast_print():
+    import os
+    import sys
+    import threading
+    import time
+
+    getpid = os.getpid
+    if os.environ.get("MOLAB_FAST_PRINT", "1") == "0":
+        return
+    stdout, stderr = sys.stdout, sys.stderr
+    if type(stdout).__name__ != "OutStream":  # only inside a Jupyter kernel
+        return
+
+    class FastStdout:
+        """Collects writes and forwards them to the kernel's stdout in chunks. Each piece keeps
+        the cell it was printed from, so output from threads still lands in the right place."""
+
+        _molab_fast = True
+
+        def __init__(self, target):
+            self._target = target
+            self._parts = []  # [parent header, [texts]] in printing order
+            self._size = 0
+            self._lock = threading.Lock()
+            self._pid = os.getpid()
+            self._var = getattr(target, "_parent_header", None)  # which cell is printing
+
+        def write(self, text):
+            if text.__class__ is not str or getpid() != self._pid:
+                return self._target.write(text)  # e.g. a forked child process: no buffering
+            var = self._var
+            parent = var.get(None) if var is not None else None
+            if parent is None:
+                parent = getattr(self._target, "_parent_header_global", None)
+            parts = self._parts
+            if parts and parts[-1][0] is parent:
+                parts[-1][1].append(text)  # list.append is atomic, no lock needed here
+            else:
+                with self._lock:
+                    self._parts.append([parent, [text]])
+            self._size += len(text)
+            if self._size >= 16384:
+                with self._lock:
+                    self._push()
+            return len(text)
+
+        def writelines(self, lines):
+            for line in lines:
+                self.write(line)
+
+        def _push(self):
+            parts, self._parts, self._size = self._parts, [], 0
+            var = self._var
+            for parent, texts in parts:
+                data = "".join(texts)
+                if var is None:
+                    self._target.write(data)
+                    continue
+                token = var.set(parent)  # write it as coming from the cell that printed it
+                try:
+                    self._target.write(data)
+                finally:
+                    var.reset(token)
+
+        def flush(self):
+            with self._lock:
+                self._push()
+            self._target.flush()
+
+        def __getattr__(self, name):  # isatty, encoding, fileno, set_parent ... come from the real stream
+            return getattr(self._target, name)
+
+    class OrderedStderr:
+        """Writes to stderr first pass on any waiting stdout text, so the order stays right."""
+
+        def __init__(self, target, out):
+            self._target = target
+            self._out = out
+
+        def write(self, text):
+            if self._out._parts:
+                with self._out._lock:
+                    self._out._push()
+            return self._target.write(text)
+
+        def flush(self):
+            self._out.flush()
+            self._target.flush()
+
+        def __getattr__(self, name):
+            return getattr(self._target, name)
+
+    fast = FastStdout(stdout)
+
+    def pass_on():
+        while True:
+            time.sleep(0.05)
+            current = sys.stdout
+            if getattr(current, "_molab_fast", False) and current._parts:
+                try:
+                    with current._lock:
+                        current._push()
+                except Exception:
+                    pass
+
+    sys.stdout = fast
+    sys.stderr = OrderedStderr(stderr, fast)
+    threading.Thread(target=pass_on, name="molab-fast-print", daemon=True).start()
+
+
+try:
+    _molab_fast_print()
+except Exception:  # never stop a kernel from starting
+    pass
+del _molab_fast_print
